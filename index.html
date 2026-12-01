@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevis Sunilkumar Mevada — Software Engineer </title>
+  <meta name="description"
+    content="Portfolio of Kevis Sunilkumar Mevada, a Software Engineer in Ahmedabad specializing in Java, Spring Boot, SQL, Python, and full-stack web development." />
+  <meta name="keywords"
+    content="Kevis Mevada, Kevis Sunilkumar Mevada, Java Developer, Spring Boot, SQL, Liferay DXP, Full-Stack Developer, Ahmedabad" />
+  <meta name="author" content="Kevis Sunilkumar Mevada" />
+  <meta name="theme-color" content="#faf8f4" />
+
+  <!-- Open Graph Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kevis Sunilkumar Mevada — Software Engineer &amp; Java Developer" />
+  <meta property="og:description"
+    content="Java, Spring Boot, SQL, and full-stack web applications — education, chapters, certifications, and projects." />
+
+  <!-- Clean Monogram SVG Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23B83B14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EKM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography: Outfit (display) + Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =========================================================
+       1. ROUNDED STICKY TRANSPARENT NAVIGATION (Not Fluid)
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="nav-pill" id="nav-pill">
+      <a href="#hero" class="brand-mark" id="nav-brand-link" aria-label="Go to top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="nav-brand-text">Kevis Mevada</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" id="nav-links-list">
+          <li><a class="nav-link" href="#about">Who I Am</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#chapters">Chapters</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme"
+          aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true" id="theme-icon">◐</span>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="primary-nav">
+          <span class="hamburger-lines" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         2. HERO SECTION (Left: Orbiting Language Logos + Name/Title | Right: Cloud Image)
+         ========================================================= -->
+    <section class="hero section" id="hero" aria-labelledby="hero-name">
+      <div class="container hero-grid" id="hero-stage">
+        <!-- Left Side: Circular Programming Language Symbols + Name & Title -->
+        <div class="hero-identity" id="hero-identity">
+          <div class="hero-orbit-wrap" aria-label="Core technologies">
+            <div class="hero-orbit-ring" aria-hidden="true">
+              <span class="orbit-center-label">Core Stack</span>
+            </div>
+            <ul class="hero-symbols-list" id="hero-symbols-list" aria-label="Programming languages and frameworks">
+              <!-- Populated from PORTFOLIO_DATA.hero.orbitSymbols -->
+            </ul>
+          </div>
+
+          <div class="hero-title-block" id="hero-title-block">
+            <p class="hero-eyebrow" id="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name" id="hero-name">Kevis Sunilkumar Mevada</h1>
+            <p class="hero-role" id="hero-role">Software Engineer · Java &amp; Spring Boot</p>
+            <p class="hero-tagline" id="hero-tagline"></p>
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary">Explore Projects</a>
+              <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Cloud-Shaped Profile Image (Replace placeholder portrait later) -->
+        <div class="hero-visual" id="hero-visual">
+          <figure class="cloud-portrait-frame">
+            <svg class="cloud-svg-mask" viewBox="0 0 420 370" role="img" aria-labelledby="hero-portrait-title">
+              <title id="hero-portrait-title">Profile portrait of Kevis Sunilkumar Mevada inside a cloud frame</title>
+              <defs>
+                <clipPath id="cloud-clip">
+                  <path
+                    d="M82,340 C42,340 20,308 20,264 C20,224 44,192 74,182 C70,124 108,74 156,68 C172,30 248,30 264,68 C312,74 350,124 346,182 C376,192 400,224 400,264 C400,308 378,340 338,340 C296,350 256,352 210,348 C164,352 124,350 82,340 Z" />
+                </clipPath>
+              </defs>
+              <path class="cloud-outline-back"
+                d="M82,340 C42,340 20,308 20,264 C20,224 44,192 74,182 C70,124 108,74 156,68 C172,30 248,30 264,68 C312,74 350,124 346,182 C376,192 400,224 400,264 C400,308 378,340 338,340 C296,350 256,352 210,348 C164,352 124,350 82,340 Z" />
+              <image id="hero-portrait-img" href="199579770.jpeg" x="28" y="42" width="364" height="312"
+                preserveAspectRatio="xMidYMin slice" clip-path="url(#cloud-clip)" />
+              <path class="cloud-outline-stroke"
+                d="M82,340 C42,340 20,308 20,264 C20,224 44,192 74,182 C70,124 108,74 156,68 C172,30 248,30 264,68 C312,74 350,124 346,182 C376,192 400,224 400,264 C400,308 378,340 338,340 C296,350 256,352 210,348 C164,352 124,350 82,340 Z" />
+            </svg>
+            <figcaption class="cloud-caption">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-status-text">Ahmedabad, Gujarat · Open to Software &amp; Liferay DXP Roles</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. WHO I AM?
+         ========================================================= -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">About Me</p>
+          <h2 class="section-title" id="about-heading">Who I Am?</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-bio-card surface-card">
+            <p class="about-lead" id="about-lead"></p>
+            <div class="about-paragraphs" id="about-paragraphs"></div>
+
+            <div class="career-focus-block" id="about-focus-block">
+              <p class="endorsement-kicker" id="focus-kicker">Career Focus</p>
+              <p class="focus-copy" id="focus-copy"></p>
+            </div>
+          </div>
+
+          <aside class="skills-panel surface-card" aria-label="Technical skills">
+            <h3 class="panel-heading">Technical Skills</h3>
+            <div class="skills-groups" id="skills-groups">
+              <!-- Populated from PORTFOLIO_DATA.about.skills -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. EDUCATION (Separate Dedicated Academic Timeline Section)
+         ========================================================= -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Academic Background</p>
+          <h2 class="section-title" id="education-heading">Education</h2>
+        </div>
+
+        <ol class="education-timeline" id="education-timeline">
+          <!-- Populated from PORTFOLIO_DATA.education -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CHAPTERS & CREDENTIALS (Experience & Certifications)
+         ========================================================= -->
+    <section class="section" id="chapters" aria-labelledby="chapters-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="section-kicker">Experience &amp; Verified Certifications</p>
+            <h2 class="section-title" id="chapters-heading">Chapters &amp; Credentials</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter chapters and credentials">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true"
+              data-chapter-filter="all">All</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false"
+              data-chapter-filter="experience">Experience</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false"
+              data-chapter-filter="hackathon">Hackathons &amp; Events</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false"
+              data-chapter-filter="certification">Certifications</button>
+          </div>
+        </div>
+
+        <p class="section-subtitle">
+          Experience chapters, hackathons, bootcamps, and verified certifications with multi-image galleries and direct
+          links.
+        </p>
+
+        <div class="chapters-grid" id="chapters-grid">
+          <!-- Populated from PORTFOLIO_DATA.chaptersAndCredentials -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PROJECTS
+         ========================================================= -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Selected Work</p>
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated from PORTFOLIO_DATA.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. WHAT I CAN DO FOR YOU?
+         ========================================================= -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Capabilities</p>
+          <h2 class="section-title" id="services-heading">What I Can Do For You?</h2>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+          <!-- Populated from PORTFOLIO_DATA.services -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT & SYMBOLIC LINKS
+         ========================================================= -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Get in Touch</p>
+          <h2 class="section-title" id="contact-heading">Contact</h2>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info surface-card">
+            <div class="contact-details-col">
+              <h3 class="panel-heading">Let's Connect</h3>
+              <p class="contact-copy" id="contact-summary"></p>
+
+              <dl class="contact-meta-list">
+                <div class="contact-meta-item">
+                  <dt>Email</dt>
+                  <dd><a id="contact-email-link" href="mailto:kevis.mevada@gmail.com">kevis.mevada@gmail.com</a></dd>
+                </div>
+                <div class="contact-meta-item">
+                  <dt>Phone</dt>
+                  <dd><a id="contact-phone-link" href="tel:+919624357361">+91-9624357361</a></dd>
+                </div>
+                <div class="contact-meta-item">
+                  <dt>Location</dt>
+                  <dd id="contact-location">Ahmedabad, Gujarat, India</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="symbolic-social-block">
+              <p class="symbolic-label">Social &amp; Direct Links</p>
+              <ul class="social-links-grid" id="social-links-grid">
+                <!-- LinkedIn, GitHub, Instagram, WhatsApp populated from PORTFOLIO_DATA.contact.socials -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy"></p>
+      <a href="#hero" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=7" defer></script>
+</body>
+
+</html>
