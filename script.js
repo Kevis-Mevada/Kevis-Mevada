@@ -483,7 +483,7 @@ function createSvgElement(name, extraClass) {
 
 function buildSymbolicAnchor(label, url, iconName) {
   const link = document.createElement("a");
-  link.className = "symbolic-link";
+  link.className = "symbolic-link d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill";
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -535,6 +535,7 @@ function renderAbout() {
   paragraphsContainer.textContent = "";
   about.paragraphs.forEach((text) => {
     const p = document.createElement("p");
+    p.className = "mb-3";
     p.textContent = text;
     paragraphsContainer.appendChild(p);
   });
@@ -548,14 +549,14 @@ function renderAbout() {
     const wrapper = document.createElement("div");
 
     const heading = document.createElement("h4");
-    heading.className = "skill-group-title";
+    heading.className = "skill-group-title text-uppercase mb-2";
     heading.textContent = group.category;
 
     const ul = document.createElement("ul");
-    ul.className = "skill-tags";
+    ul.className = "d-flex flex-wrap gap-2 list-unstyled mb-0";
     group.items.forEach((skill) => {
       const li = document.createElement("li");
-      li.className = "skill-tag";
+      li.className = "skill-tag rounded-pill px-3 py-1";
       li.textContent = skill;
       ul.appendChild(li);
     });
@@ -578,34 +579,35 @@ function renderEducation() {
     node.setAttribute("aria-hidden", "true");
 
     const card = document.createElement("article");
-    card.className = "surface-card edu-card";
+    card.className = "card surface-card edu-card p-4 d-grid gap-3";
 
     const topRow = document.createElement("div");
-    topRow.className = "edu-top";
+    topRow.className = "d-flex flex-wrap align-items-center justify-content-between gap-2";
 
     const period = document.createElement("span");
-    period.className = "edu-period";
+    period.className = "edu-period badge rounded-pill border px-3 py-2";
     period.textContent = edu.period;
 
     const loc = document.createElement("span");
-    loc.className = "edu-location";
+    loc.className = "small text-body-secondary fw-medium";
     loc.textContent = edu.location;
     topRow.append(period, loc);
 
     const headingBlock = document.createElement("div");
     const degree = document.createElement("h3");
-    degree.className = "edu-degree";
+    degree.className = "h5 fw-bold mb-1";
     degree.textContent = edu.degree;
 
     const inst = document.createElement("p");
-    inst.className = "edu-institution";
+    inst.className = "edu-institution mb-0";
     inst.textContent = edu.institution;
     headingBlock.append(degree, inst);
 
     const highlights = document.createElement("ul");
-    highlights.className = "edu-highlights";
+    highlights.className = "edu-highlights d-flex flex-wrap gap-2 list-unstyled mb-0";
     edu.highlights.forEach((tag) => {
       const li = document.createElement("li");
+      li.className = "rounded-pill px-3 py-1";
       li.textContent = tag;
       highlights.appendChild(li);
     });
@@ -621,46 +623,50 @@ function renderChaptersAndCredentials() {
   grid.textContent = "";
 
   PORTFOLIO_DATA.chaptersAndCredentials.forEach((entry) => {
+    const col = document.createElement("div");
+    col.className = "col-12 col-md-6 chapter-col";
+    col.dataset.chapterType = entry.type;
+
     const card = document.createElement("article");
-    card.className = "surface-card chapter-card";
+    card.className = "card surface-card chapter-card h-100 p-4 d-flex flex-column gap-3";
     card.dataset.chapterType = entry.type;
 
     const metaRow = document.createElement("div");
-    metaRow.className = "chapter-meta-row";
+    metaRow.className = "d-flex flex-wrap justify-content-between align-items-center gap-2";
 
     const badge = document.createElement("span");
-    badge.className = "chapter-badge";
+    badge.className = "chapter-badge rounded-pill px-3 py-1";
     badge.textContent = entry.badge;
 
     const period = document.createElement("span");
-    period.className = "chapter-period";
+    period.className = "small text-body-secondary fw-medium";
     period.textContent = entry.period;
     metaRow.append(badge, period);
 
     const headerGroup = document.createElement("div");
     const title = document.createElement("h3");
-    title.className = "chapter-title";
+    title.className = "h5 fw-bold mb-1";
     title.textContent = entry.title;
 
     const org = document.createElement("p");
-    org.className = "chapter-org";
+    org.className = "chapter-org mb-0";
     org.textContent = entry.organization;
     headerGroup.append(title, org);
 
     const summary = document.createElement("p");
-    summary.className = "chapter-summary";
+    summary.className = "text-body-secondary mb-0";
     summary.textContent = entry.summary;
 
     card.append(metaRow, headerGroup, summary);
 
-    // Multi-image gallery (2+ images per entry)
+    // Multi-image gallery (Bootstrap ratio 4:3)
     if (Array.isArray(entry.images) && entry.images.length > 0) {
       let currentIndex = 0;
       const gallery = document.createElement("div");
       gallery.className = "chapter-gallery";
 
       const viewport = document.createElement("div");
-      viewport.className = "chapter-gallery-viewport";
+      viewport.className = "ratio ratio-4x3";
 
       const img = document.createElement("img");
       img.className = "chapter-gallery-img";
@@ -674,30 +680,30 @@ function renderChaptersAndCredentials() {
       gallery.appendChild(viewport);
 
       const controls = document.createElement("div");
-      controls.className = "gallery-controls";
+      controls.className = "d-flex align-items-center justify-content-between px-3 py-2 border-top bg-body";
 
       const caption = document.createElement("p");
-      caption.className = "gallery-caption";
+      caption.className = "mb-0 small text-body-secondary";
       caption.textContent = entry.images[0].caption;
       controls.appendChild(caption);
 
       if (entry.images.length > 1) {
         const navGroup = document.createElement("div");
-        navGroup.className = "gallery-nav-group";
+        navGroup.className = "d-inline-flex align-items-center gap-2";
 
         const prevBtn = document.createElement("button");
         prevBtn.type = "button";
-        prevBtn.className = "gallery-btn";
+        prevBtn.className = "gallery-btn rounded-circle d-inline-flex align-items-center justify-content-center";
         prevBtn.setAttribute("aria-label", `Previous image for ${entry.title}`);
         prevBtn.textContent = "‹";
 
         const counter = document.createElement("span");
-        counter.className = "gallery-counter";
+        counter.className = "small fw-semibold text-body-secondary";
         counter.textContent = `1 / ${entry.images.length}`;
 
         const nextBtn = document.createElement("button");
         nextBtn.type = "button";
-        nextBtn.className = "gallery-btn";
+        nextBtn.className = "gallery-btn rounded-circle d-inline-flex align-items-center justify-content-center";
         nextBtn.setAttribute("aria-label", `Next image for ${entry.title}`);
         nextBtn.textContent = "›";
 
@@ -723,14 +729,15 @@ function renderChaptersAndCredentials() {
 
     if (Array.isArray(entry.links) && entry.links.length > 0) {
       const linksRow = document.createElement("div");
-      linksRow.className = "symbolic-links-row";
+      linksRow.className = "d-flex flex-wrap gap-2 mt-auto pt-1";
       entry.links.forEach((lnk) => {
         linksRow.appendChild(buildSymbolicAnchor(lnk.label, lnk.url, lnk.icon));
       });
       card.appendChild(linksRow);
     }
 
-    grid.appendChild(card);
+    col.appendChild(card);
+    grid.appendChild(col);
   });
 }
 
@@ -739,88 +746,98 @@ function renderProjects() {
   grid.textContent = "";
 
   if (!Array.isArray(PORTFOLIO_DATA.projects) || PORTFOLIO_DATA.projects.length === 0) {
+    const col = document.createElement("div");
+    col.className = "col-12";
+
     const emptyCard = document.createElement("div");
-    emptyCard.className = "surface-card projects-coming-soon";
+    emptyCard.className = "card surface-card text-center align-items-center p-5 gap-3";
 
     const badge = document.createElement("span");
-    badge.className = "chapter-badge";
+    badge.className = "chapter-badge rounded-pill px-3 py-1";
     badge.textContent = "In Progress";
 
     const heading = document.createElement("h3");
-    heading.className = "coming-soon-title";
+    heading.className = "h3 fw-bold mb-0";
     heading.textContent = "Coming soon...";
 
     const text = document.createElement("p");
-    text.className = "coming-soon-desc";
+    text.className = "text-body-secondary mb-1 col-md-7 mx-auto";
     text.textContent =
       "Projects are currently being prepared and will be added here soon. In the meantime, feel free to explore my GitHub profile.";
 
     const githubLink = buildSymbolicAnchor("Visit GitHub", "https://github.com/Kevis-Mevada", "github");
 
     emptyCard.append(badge, heading, text, githubLink);
-    grid.appendChild(emptyCard);
+    col.appendChild(emptyCard);
+    grid.appendChild(col);
     return;
   }
 
   PORTFOLIO_DATA.projects.forEach((project) => {
+    const col = document.createElement("div");
+    col.className = "col-12 col-md-6 col-lg-4";
+
     const card = document.createElement("article");
-    card.className = "surface-card project-card";
+    card.className = "card surface-card h-100 overflow-hidden";
 
     const thumbWrap = document.createElement("div");
-    thumbWrap.className = "project-thumb-wrap";
+    thumbWrap.className = "ratio ratio-4x3 border-bottom";
     const img = document.createElement("img");
-    img.className = "project-thumb";
+    img.className = "object-fit-cover w-100 h-100";
     img.src = project.image;
     img.alt = project.imageAlt;
     img.width = 800;
-    img.height = 500;
+    img.height = 600;
     img.loading = "lazy";
     img.decoding = "async";
     thumbWrap.appendChild(img);
 
     const body = document.createElement("div");
-    body.className = "project-body";
+    body.className = "card-body p-4 d-flex flex-column gap-3";
 
     const topRow = document.createElement("div");
-    topRow.className = "project-top-row";
-    topRow.appendChild(createSvgElement(project.techIcon, "project-badge-icon"));
+    topRow.className = "d-flex align-items-center gap-2";
+    topRow.appendChild(createSvgElement(project.techIcon, "symbolic-icon"));
 
     const typeBadge = document.createElement("span");
-    typeBadge.className = "project-type-badge";
+    typeBadge.className = "small fw-semibold";
+    typeBadge.style.color = "var(--color-accent)";
     typeBadge.textContent = project.techLabel;
     topRow.appendChild(typeBadge);
 
     const title = document.createElement("h3");
-    title.className = "project-title";
+    title.className = "h5 fw-bold mb-0";
     title.textContent = project.title;
 
     const desc = document.createElement("p");
-    desc.className = "project-desc";
+    desc.className = "text-body-secondary mb-0";
     desc.textContent = project.description;
 
     const stackList = document.createElement("ul");
-    stackList.className = "project-stack";
+    stackList.className = "d-flex flex-wrap gap-2 list-unstyled mb-0";
     project.stack.forEach((tech) => {
       const li = document.createElement("li");
+      li.className = "skill-tag rounded-pill px-2 py-1 small";
       li.textContent = tech;
       stackList.appendChild(li);
     });
 
     const linksRow = document.createElement("div");
-    linksRow.className = "symbolic-links-row";
+    linksRow.className = "d-flex flex-wrap gap-2 mt-auto";
     linksRow.appendChild(buildSymbolicAnchor("GitHub", project.githubUrl, "github"));
     if (project.liveUrl) {
       linksRow.appendChild(buildSymbolicAnchor("Live Demo", project.liveUrl, "external"));
     } else {
       const soonBadge = document.createElement("span");
-      soonBadge.className = "symbolic-badge-muted";
+      soonBadge.className = "badge rounded-pill border text-body-secondary px-3 py-2";
       soonBadge.textContent = "Live Demo (Coming Soon)";
       linksRow.appendChild(soonBadge);
     }
 
     body.append(topRow, title, desc, stackList, linksRow);
     card.append(thumbWrap, body);
-    grid.appendChild(card);
+    col.appendChild(card);
+    grid.appendChild(col);
   });
 }
 
@@ -829,24 +846,27 @@ function renderServices() {
   grid.textContent = "";
 
   PORTFOLIO_DATA.services.forEach((service) => {
+    const col = document.createElement("div");
+    col.className = "col-12 col-md-6 col-lg-4";
+
     const card = document.createElement("article");
-    card.className = "surface-card service-card";
+    card.className = "card surface-card h-100 p-4 d-flex flex-column gap-3";
 
     const iconWrap = document.createElement("span");
-    iconWrap.className = "service-icon-wrap";
+    iconWrap.className = "service-icon-wrap d-inline-flex align-items-center justify-content-center";
     iconWrap.setAttribute("aria-hidden", "true");
     iconWrap.appendChild(createSvgElement(service.icon));
 
     const title = document.createElement("h3");
-    title.className = "service-title";
+    title.className = "h5 fw-bold mb-0";
     title.textContent = service.title;
 
     const desc = document.createElement("p");
-    desc.className = "service-desc";
+    desc.className = "text-body-secondary mb-0";
     desc.textContent = service.description;
 
     const list = document.createElement("ul");
-    list.className = "service-deliverables";
+    list.className = "text-body-secondary ps-3 mb-0 small d-grid gap-1";
     service.deliverables.forEach((item) => {
       const li = document.createElement("li");
       li.textContent = item;
@@ -854,7 +874,8 @@ function renderServices() {
     });
 
     card.append(iconWrap, title, desc, list);
-    grid.appendChild(card);
+    col.appendChild(card);
+    grid.appendChild(col);
   });
 }
 
@@ -876,7 +897,10 @@ function renderContactAndFooter() {
   socialsGrid.textContent = "";
   contact.socials.forEach((social) => {
     const li = document.createElement("li");
-    li.appendChild(buildSymbolicAnchor(social.label, social.url, social.icon));
+    li.className = "col";
+    const anchor = buildSymbolicAnchor(social.label, social.url, social.icon);
+    anchor.classList.add("w-100", "justify-content-start", "py-2");
+    li.appendChild(anchor);
     socialsGrid.appendChild(li);
   });
 
@@ -889,9 +913,8 @@ function renderContactAndFooter() {
 
 function initNavigation() {
   const header = document.getElementById("site-header");
-  const navToggle = document.getElementById("nav-toggle");
   const primaryNav = document.getElementById("primary-nav");
-  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const navLinks = Array.from(document.querySelectorAll("#primary-nav .nav-link"));
 
   const updateHeaderOnScroll = () => {
     header.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -899,32 +922,13 @@ function initNavigation() {
   updateHeaderOnScroll();
   window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
 
-  const setDrawerState = (isOpen) => {
-    primaryNav.classList.toggle("is-open", isOpen);
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-  };
-
-  navToggle.addEventListener("click", () => {
-    const expanded = navToggle.getAttribute("aria-expanded") === "true";
-    setDrawerState(!expanded);
-  });
-
+  // Auto-collapse Bootstrap mobile menu when a nav link is selected
   navLinks.forEach((link) => {
-    link.addEventListener("click", () => setDrawerState(false));
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
-      setDrawerState(false);
-      navToggle.focus();
-    }
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 1024) {
-      setDrawerState(false);
-    }
+    link.addEventListener("click", () => {
+      if (window.bootstrap && primaryNav.classList.contains("show")) {
+        window.bootstrap.Collapse.getOrCreateInstance(primaryNav).hide();
+      }
+    });
   });
 
   const sections = document.querySelectorAll("main section[id]");
@@ -935,7 +939,8 @@ function initNavigation() {
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute("id");
           navLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+            const isMatch = link.getAttribute("href") === `#${id}`;
+            link.classList.toggle("is-active", isMatch);
           });
         });
       },
@@ -955,6 +960,7 @@ function initThemeToggle() {
   const applyTheme = (theme) => {
     const isDark = theme === "dark";
     root.setAttribute("data-theme", theme);
+    root.setAttribute("data-bs-theme", theme);
     toggleBtn.setAttribute("aria-pressed", String(isDark));
     themeLabel.textContent = isDark ? "Light" : "Dark";
     themeIcon.textContent = isDark ? "☀" : "◐";
@@ -1019,20 +1025,21 @@ function initHeroChoreography() {
 
 function initChapterFilters() {
   const tabs = Array.from(document.querySelectorAll("[data-chapter-filter]"));
-  const getCards = () => Array.from(document.querySelectorAll("#chapters-grid .chapter-card"));
+  const getCols = () => Array.from(document.querySelectorAll("#chapters-grid .chapter-col"));
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const filter = tab.dataset.chapterFilter;
       tabs.forEach((t) => {
         const active = t === tab;
-        t.classList.toggle("is-active", active);
+        t.classList.toggle("active", active);
         t.setAttribute("aria-selected", String(active));
       });
 
-      getCards().forEach((card) => {
-        const matches = filter === "all" || card.dataset.chapterType === filter;
-        card.hidden = !matches;
+      getCols().forEach((col) => {
+        const matches = filter === "all" || col.dataset.chapterType === filter;
+        col.classList.toggle("d-none", !matches);
+        col.hidden = !matches;
       });
     });
   });
